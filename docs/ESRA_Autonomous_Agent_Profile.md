@@ -78,4 +78,27 @@ Run in a clean isolated host profile:
 
 A stable cross-host claim additionally requires a seven-day soak, at least 20
 substantial tasks per host, one real promotion and one verified rollback per
-host, and zero privacy or safety violations.
+host, and zero privacy or safety violations. Distinguish **canary duration**
+(five eligible tasks or seven days for a single promoted candidate) from **stable
+cross-host qualification** (the soak, task-volume, promotion, and rollback
+evidence above). Not all hosts support an autonomous controller; legitimate
+manual/selective and observational modes remain valid without autonomous gates.
+
+## Integration evidence semantics
+
+- **Scope binding:** Verification depends on the exact **host + mode + revision**
+  tuple; switching host, operating mode, or revision invalidates or reselects
+  prior evidence.
+- **Status definitions:**
+  - `VERIFIED` — scoped evidence directly observed for the declared host, mode, and revision.
+  - `PARTIAL` — some required targets or checks are verified while others remain incomplete.
+  - `MISSING` — required evidence is absent.
+  - `UNKNOWN` — not yet observed or tested; never treated as passing.
+  - `NOT_APPLICABLE` — valid only for a non-required control with explicit justification; never bypasses mandatory gates.
+- **Support vs. verification:** Distinguish mode availability / implementation
+  support from actual isolated/live verification and from a stable cross-host
+  claim. Preserve legitimate manual/selective mode without irrelevant warnings.
+- **Self-reported browser tools:** Client-side planning aids such as the
+  non-normative website [Integration Navigator](https://rrpauls.github.io/esra-website/assessment.html)
+  and [Playground](https://rrpauls.github.io/esra-website/#playground) never
+  prove conformance or grant authorization.

@@ -1,19 +1,18 @@
 # Current State — ESRA Specification
 
-Checkpoint: 2026-10-22
-Status: **repository overview verified; chat consolidation and live CI not verified**
+Checkpoint: 2026-12-14
+Status: **reconciled with three-loop separation, evidence semantics, and graphics cleanup; native host and tactical Phase 2 gates remain open**
 
 ## Canonical project boundary
 
-This repository is the runtime-neutral ESRA 1.2 specification, data contracts, conformance tests and host-pilot gates. The implementation lives in [esra-agents](https://github.com/rrpauls/esra-agents). This checkpoint does not change the specification.
+This repository is the runtime-neutral ESRA 1.2 specification, data contracts, conformance tests and host-pilot gates (baseline `f92ab2bd2ad3b538535ff05d506430dd740acefa`). The implementation lives in [esra-agents](https://github.com/rrpauls/esra-agents) (verified at `1044a61a97300ac5bd82efb5d512612295e9d75d`; `0.4.1`, ADR 0010, and `esra-conformance.json`). The explanatory website lives in [esra-website](https://github.com/rrpauls/esra-website) (`origin/main` `10794b0bd381030fc91f9aa479fd402b01827803`) and is non-normative.
 
-Start from [README](../README.md), [technical specification](ESRA_Technical_Specification.md), [loop protocol](ESRA_Loop_Execution_Protocol.md), [data contracts](ESRA_Data_Contracts.md), and [compatibility matrix](../conformance/compatibility-matrix.json).
+Start from [README](../README.md), [technical specification](ESRA_Technical_Specification.md), [loop protocol](ESRA_Loop_Execution_Protocol.md), [data contracts](ESRA_Data_Contracts.md), [autonomous profile](ESRA_Autonomous_Agent_Profile.md), and [compatibility matrix](../conformance/compatibility-matrix.json).
 
-## Before resuming
+## Verified vs. pending
 
-1. Inspect current main, open PRs and validation CI.
-2. Verify compatibility between the specification and implementation, especially any rollback or partial migrations.
-3. Reconcile project-chat decisions with authoritative documents and tested contracts.
-4. Update this page only with dated verified findings, specific pending tasks and their evidence.
+1. **Specification & schemas:** ESRA 1.2 schemas (`1.0.0`), fixtures, and conformance tests pass; three-loop separation, privacy-bounded observability, fast-cycle alignment gate, and `VERIFIED`/`PARTIAL`/`MISSING`/`UNKNOWN`/`NOT_APPLICABLE` evidence semantics are documented without breaking 1.2 compatibility.
+2. **Graphics:** Redundant `docs/images/ESRA_Loop_Diagram.png`, `docs/images/ESRA_Loop_Diagram_Dark.png`, and unreferenced `assets/logo.png` removed; theme-aware SVG logos retained and README updated with links to the normative protocol and non-normative website Playground/Navigator.
+3. **Open gates:** Hermes model-backed cron gate, live Phase 2 tactical Joker / MiniMax Code host integration, and seven-day cross-host soak remain open; separate Joker calibration work is still in review and not treated as released.
 
-Historical chats have **not** been consolidated or archived in this checkpoint. No release or deployment state is inferred from README badges.
+No release or deployment state is inferred from README badges or browser self-assessment tools.

@@ -5,7 +5,7 @@ Status: **reconciled with three-loop separation, evidence semantics, and graphic
 
 ## Canonical project boundary
 
-This repository is the runtime-neutral ESRA 1.2 specification, data contracts, conformance tests and host-pilot gates (baseline `f92ab2bd2ad3b538535ff05d506430dd740acefa`). The implementation lives in [esra-agents](https://github.com/rrpauls/esra-agents) (local checkout inspected at `d2569df62eafc1ad69eacc4f9ebf473c8eb6bb61`; ADR 0010 / `esra-conformance.json` `0.4.1`). The explanatory website lives in [esra-website](https://github.com/rrpauls/esra-website) (`origin/main` `10794b0bd381030fc91f9aa479fd402b01827803`) and is non-normative.
+This repository is the runtime-neutral ESRA 1.2 specification, data contracts, conformance tests and host-pilot gates (baseline `f92ab2bd2ad3b538535ff05d506430dd740acefa`). The implementation lives in [esra-agents](https://github.com/rrpauls/esra-agents) (verified at `1044a61a97300ac5bd82efb5d512612295e9d75d`; `0.4.1`, ADR 0010, and `esra-conformance.json`). The explanatory website lives in [esra-website](https://github.com/rrpauls/esra-website) (`origin/main` `10794b0bd381030fc91f9aa479fd402b01827803`) and is non-normative.
 
 Start from [README](../README.md), [technical specification](ESRA_Technical_Specification.md), [loop protocol](ESRA_Loop_Execution_Protocol.md), [data contracts](ESRA_Data_Contracts.md), [autonomous profile](ESRA_Autonomous_Agent_Profile.md), and [compatibility matrix](../conformance/compatibility-matrix.json).
 

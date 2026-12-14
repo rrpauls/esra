@@ -124,7 +124,7 @@ This repository (`esra`) describes **what** the architecture is.
 
 The canonical cross-host implementation is:
 
-- **[esra-agents](https://github.com/rrpauls/esra-agents)** — one portable Agent Skills catalog and shared runtime with thin adapters across supported hosts (OpenAI/Codex, Claude Code, Grok Build, Antigravity, OpenClaw, Hermes Agent, and MiniMax Code); use its tagged releases for stable installations
+- **[esra-agents](https://github.com/rrpauls/esra-agents)** — one portable Agent Skills catalog and shared runtime with thin adapters across supported hosts (OpenAI/Codex, Claude Code, Grok Build, Antigravity, OpenClaw, Hermes Agent, MiniMax Code, OpenCode, and Cline); use its tagged releases for stable installations
 
 ---
 

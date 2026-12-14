@@ -160,7 +160,7 @@ architecture diagram or the presence of a skill file.
 | Foundation and governance | Verified | Apache-2.0 licensing, contribution rules, this specification, and repository CI |
 | Portable data contracts | Verified | Draft 2020-12 schemas, positive/negative fixtures, and ESRA 1.2 conformance manifests |
 | Portable cycle-event export | Verified for synthetic fixtures | Cross-implementation exporter tests and the [benchmark](ESRA_Benchmarking.md); this does not prove native lifecycle integration |
-| Bounded host behavior | OpenClaw isolated gate verified; cross-host and live gates open | The OpenClaw 2026.9.1 isolated gate covered native inspection, Workshop apply, and rollback; Hermes 0.21 model-backed cron and live/Phase 2 tactical host gates remain pending |
+| Bounded host behavior | OpenClaw isolated gate verified; cross-host and soak gates open | The OpenClaw 2026.9.1 isolated gate covered native inspection, Workshop apply, and rollback; Hermes 0.21 model-backed cron and per-host live/soak gates remain open per host, mode, and revision |
 | Living-cycle orchestration | Guarded prerelease | `esra-agents` implements the three-loop architecture (task-time observer, opt-in Phase 1 tactical Joker, and guarded strategic controller with OpenClaw/Hermes adapters); this is not a stable or soak-verified cross-host claim |
 | Depth and evolutionary dynamics | Proposed or implementation-specific | `Optimizer-Philosopher`, `System-Dynamics-Thinker`, mental-model updating, and antifragility are testable hypotheses requiring host evidence before architecture-wide maturity claims |
 

@@ -47,29 +47,29 @@ ESRA is not a claim of phenomenal consciousness or autonomous model learning.
 It specifies observable workflows, evidence boundaries, and tests for agent-level
 improvement processes without implying changes to model weights.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/ESRA_Loop_Diagram_Dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/images/ESRA_Loop_Diagram.png">
-  <img alt="ESRA Loop Diagram" src="docs/images/ESRA_Loop_Diagram.png">
-</picture>
-
 The loop turns improvement into an evidence-producing cycle of observation,
 proposal, value alignment, analysis, safe experimentation, integration, and
 resilience learning. The **Loop-Auditor** reviews the improvement process itself
 on a configured cadence or after anomalies. See the
-[Loop Execution Protocol](docs/ESRA_Loop_Execution_Protocol.md) for the full stage definitions and rules.
+[Loop Execution Protocol](docs/ESRA_Loop_Execution_Protocol.md) for the normative
+stage definitions, three-loop cadence separation, and rules. For an explanatory,
+non-normative interactive walkthrough, see the website
+[Playground](https://rrpauls.github.io/esra-website/#playground) and
+[Integration Navigator](https://rrpauls.github.io/esra-website/assessment.html).
 
 ## Current status
 
 - **Specification:** ESRA 1.2, runtime-neutral and licensed under Apache-2.0.
 - **Canonical implementation:**
-  [`esra-agents`](https://github.com/rrpauls/esra-agents), with the autonomous
-  OpenClaw profile released as
+  [`esra-agents`](https://github.com/rrpauls/esra-agents) (three-loop architecture:
+  silent fail-open task-time observer, opt-in Phase 1 tactical Joker, and guarded
+  strategic controller), with the autonomous OpenClaw profile released as
   [`v0.2.2` prerelease](https://github.com/rrpauls/esra-agents/releases/tag/v0.2.2).
 - **Exporter conformance:** 6/6 benchmark cases pass for the canonical
   `esra-agents` implementation, with zero schema errors and zero privacy violations.
-- **Native host maturity:** still evidence-gated. Package validation and exporter
-  conformance do not by themselves prove lifecycle behavior in every host.
+- **Native host maturity:** still evidence-gated per host, mode, and revision.
+  Package validation and exporter conformance do not by themselves prove live
+  lifecycle, tactical, or autonomous soak behavior in every host.
 
 See the [benchmark methodology](docs/ESRA_Benchmarking.md),
 [compatibility matrix](conformance/compatibility-matrix.json), and
@@ -124,7 +124,7 @@ This repository (`esra`) describes **what** the architecture is.
 
 The canonical cross-host implementation is:
 
-- **[esra-agents](https://github.com/rrpauls/esra-agents)** — one portable Agent Skills catalog and shared runtime with thin adapters for ChatGPT/Codex, Claude Code, and Hermes Agent; use its tagged releases for new installations
+- **[esra-agents](https://github.com/rrpauls/esra-agents)** — one portable Agent Skills catalog and shared runtime with thin adapters across supported hosts (OpenAI/Codex, Claude Code, Grok Build, Antigravity, OpenClaw, Hermes Agent, and MiniMax Code); use its tagged releases for stable installations
 
 ---
 

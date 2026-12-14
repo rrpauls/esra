@@ -91,3 +91,10 @@ The repository test suite validates every schema against Draft 2020-12 and
 checks positive and negative fixtures. A host implementation is conformant
 only for the capabilities and evidence it declares; a manifest is not proof of
 host-native execution.
+
+Integration evidence is scoped to **host + mode + revision** and uses explicit
+statuses (`VERIFIED`, `PARTIAL`, `MISSING`, `UNKNOWN`, and `NOT_APPLICABLE` only
+for non-required controls with justification) as defined in
+[`ESRA_Autonomous_Agent_Profile.md`](ESRA_Autonomous_Agent_Profile.md).
+Self-reported browser outputs from non-normative website tools never prove
+conformance or authorization.

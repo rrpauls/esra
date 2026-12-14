@@ -19,6 +19,8 @@ The cycle must be:
 - **Capable of self-correction** (via Loop-Auditor)
 - **Recursive** (improves the architecture itself)
 
+> **Model alignment note:** The eight **methodological stages** below (`Observation` through `Meta-Audit`) define *what* a complete improvement cycle accomplishes. Implementations may map them to an eight-transition **operational lifecycle** (`Observe → Trigger → Propose → Align → Experiment → Evaluate → Promote → Learn`), and guarded autonomous controllers track candidates through the **state machine** in [`ESRA_Autonomous_Agent_Profile.md`](ESRA_Autonomous_Agent_Profile.md) (`observed → proposed → aligned → evaluated → staged → active → accepted`). Keep these layers distinct; do not conflate stage names, operational transitions, and candidate states. Antifragility and improvement are testable hypotheses, not presumed outcomes.
+
 ---
 
 ## Full Cycle (Recommended Sequence)
@@ -101,7 +103,7 @@ confuse this cross-host status with a runtime promotion receipt.
 | Cycle Type          | Stages                         | When to use                          |
 |---------------------|--------------------------------|--------------------------------------|
 | **Full cycle**      | 1–7 + 8 (optional)             | Primary development mode             |
-| **Fast cycle**      | 1 → 2 → 5 → 6                  | Rapid idea testing                   |
+| **Fast cycle**      | 1 → 2 → 3 → 5 → 6              | Rapid idea testing (Stage 3 alignment gate remains mandatory before Stage 5) |
 | **Audit cycle**     | Only `Loop-Auditor`            | Health check of the loop             |
 | **Value cycle**     | 2 → 3 → 4 → 8                  | When direction needs re-evaluation   |
 
@@ -120,6 +122,20 @@ confuse this cross-host status with a runtime promotion receipt.
 
 4. **Fault tolerance**
    - On failure at any stage the cycle may be interrupted with state preserved and restarted from that stage.
+
+---
+
+## Three-Loop Separation and Tactical In-Flight Loop
+
+ESRA separates cadence and authority so foreground task execution, passive evidence collection, tactical stall recovery, and strategic improvement do not interfere:
+
+1. **Manual / selective guidance:** Foreground skills invoked on demand without requiring background hooks or an autonomous controller.
+2. **Task-time evidence loop (default):** Silent, fail-open, non-steering lifecycle recording using allowlisted metadata and digests only (excluding raw prompts, transcripts, tool payloads, secrets, and hidden reasoning).
+3. **Tactical in-flight loop (opt-in):** Triggered only on observable stalls or completion-risk checks (`esra-joker`):
+   - **Escalation frames:** `R1` (Local) → `R2` (Structural) → terminal `R3` (Meta, hands off Exclusion Packet and one falsifiable check without a third challenge beat).
+   - **Portable normative guarantees:** Separate **two-challenge beat cap** per root task (distinct from strategic review budgets), bounded fresh evidence referenced by digest, reopenable exclusions on new failure signatures or anomalies, **worker execution ownership** (the tactical loop does not patch, plan, or delegate), **observation-only receipts** forwarded to the strategic loop, and **no mutation or promotion authority**.
+   - **Configurable host-specific details:** Local sidecar endpoint/timeout, `changed_scope_threshold`, replay-suppression window, and host lifecycle event normalization belong to the implementation/adapter configuration, not the portable protocol guarantees.
+4. **Strategic cross-session loop:** Guarded evaluation, revision-bound local promotion, and canary/rollback under [`ESRA_Autonomous_Agent_Profile.md`](ESRA_Autonomous_Agent_Profile.md), with cross-host rollout governed by [`ESRA_Promotion_Closure.md`](ESRA_Promotion_Closure.md) and mandatory human authorization for protected surfaces.
 
 ---
 

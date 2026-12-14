@@ -17,8 +17,8 @@
 - **Meta-level** — presence of a component capable of analysing and improving the development system itself (`Loop-Auditor`).
 - **Value Alignment** — mandatory check of action consistency with values before significant actions.
 - **Game Theory + Systems Thinking** — analysis of skill interactions as a repeated game and search for leverage points.
-- **Antifragility** — the architecture must become stronger from stress, errors, and uncertainty.
-- **Observability** — all interactions are logged and available for audit.
+- **Antifragility (as a hypothesis)** — improvements from controlled stress, errors, and uncertainty must be demonstrated through evidence rather than presumed.
+- **Observability** — lifecycle transitions, evaluations, and receipts are logged in privacy-bounded structured form for audit; raw prompts, transcripts, secrets, and hidden reasoning are excluded.
 - **Evolvability** — the system is capable of reinforcing successful interaction patterns over time.
 - **Recursivity** — the architecture improves itself through its own cycles.
 
@@ -38,6 +38,11 @@ ESRA is organised into 8 levels:
 | 5     | Integrative                 | Updating of mental models                         | Mental-Model-Updater                              | High        |
 | 6     | Antifragile                 | Development of resilience to stress               | Antifragility-Builder                             | Medium      |
 | 7     | Meta                        | Audit and evolution of the architecture itself    | Loop-Auditor                                      | **Critical**|
+
+> **Taxonomy boundary:** The eight levels above are a **conceptual architecture** and legacy role taxonomy. Do not conflate them with:
+> 1. the **eight methodological stages** (`Observation` → `Reflection` → `Alignment` → `Deep Analysis` → `Experimentation` → `Integration` → `Antifragility` → `Meta-Audit`) in [ESRA_Loop_Execution_Protocol.md](ESRA_Loop_Execution_Protocol.md);
+> 2. the **eight operational lifecycle transitions** (`Observe → Trigger → Propose → Align → Experiment → Evaluate → Promote → Learn`) and the six portable skills (`esra-orchestrator`, `esra-reflection`, `esra-decisions`, `esra-experiments`, `esra-crisis`, `esra-joker`) in `esra-agents`; or
+> 3. the **autonomous candidate state machine** (`observed → proposed → aligned → evaluated → staged → active → accepted`) in [ESRA_Autonomous_Agent_Profile.md](ESRA_Autonomous_Agent_Profile.md).
 
 ---
 
@@ -98,9 +103,18 @@ A **hybrid approach** is recommended:
    - Initiate special "remedial" experiments.
 
 **Authoritative cycle definition:**  
-The detailed 8-stage Loop Execution Protocol (stages, data contracts, cycle variants, rules) lives in  
-`docs/ESRA_Loop_Execution_Protocol.md`.  
+The detailed 8-stage Loop Execution Protocol (stages, three-loop separation, cycle variants, rules) lives in  
+[`docs/ESRA_Loop_Execution_Protocol.md`](ESRA_Loop_Execution_Protocol.md).  
 This Specification deliberately does not duplicate that content.
+
+### 4.1 Three-Loop Cadence and Authority Separation
+
+ESRA separates cadence and authority across distinct operating modes:
+
+1. **Manual / selective guidance** — foreground skill invocation on demand (`esra-orchestrator`, `esra-reflection`, and companion skills). Legitimate on hosts without hooks or autonomous controllers.
+2. **Task-time evidence loop** — silent, fail-open, non-steering lifecycle recording using allowlisted metadata and digests only (default profile across hook-capable hosts).
+3. **Tactical in-flight loop (opt-in)** — bounded blind-spot challenge (`esra-joker` / `R1` → `R2` → terminal `R3`) with a separate two-challenge beat cap, worker execution ownership, observation-only receipts, and no mutation or promotion authority.
+4. **Strategic cross-session loop** — guarded evaluation, revision-bound local promotion, and canary/rollback under [ESRA_Autonomous_Agent_Profile.md](ESRA_Autonomous_Agent_Profile.md), plus separate cross-host closure under [ESRA_Promotion_Closure.md](ESRA_Promotion_Closure.md). Protected surfaces always require human authorization.
 
 ---
 
@@ -115,15 +129,15 @@ This Specification deliberately does not duplicate that content.
 
 ## 6. Observability and Logging
 
-**Must be logged:**
-- All skill invocations (input → output)
-- Experiment results
-- `Loop-Auditor` reports
-- Changes to values and models
+**Must be logged (privacy-bounded):**
+- Allowlisted lifecycle events, digests, and bounded pointers (excluding raw prompts, transcripts, tool arguments/output, secrets, and hidden reasoning)
+- Experiment cards and evaluation results
+- `Loop-Auditor` / audit reports
+- Alignment assessments and revision-bound model/promotion receipts
 
 It is recommended to store logs in structured form (`JSONL` + indexing).
-Normative portable record shapes and versioning rules are defined in
-`docs/ESRA_Data_Contracts.md` and `schemas/`.
+Normative portable record shapes, privacy exclusions, and versioning rules are defined in
+[`docs/ESRA_Data_Contracts.md`](ESRA_Data_Contracts.md) and [`schemas/`](../schemas/).
 
 ---
 
@@ -146,9 +160,9 @@ architecture diagram or the presence of a skill file.
 | Foundation and governance | Verified | Apache-2.0 licensing, contribution rules, this specification, and repository CI |
 | Portable data contracts | Verified | Draft 2020-12 schemas, positive/negative fixtures, and ESRA 1.2 conformance manifests |
 | Portable cycle-event export | Verified for synthetic fixtures | Cross-implementation exporter tests and the [benchmark](ESRA_Benchmarking.md); this does not prove native lifecycle integration |
-| Bounded host behavior | OpenClaw autonomous prerelease verified; cross-host gate open | The OpenClaw 2026.9.1 isolated gate covered native inspection, Workshop apply, and rollback; the Hermes 0.21 model-backed cron gate is still pending |
-| Living-cycle orchestration | Guarded prerelease | `esra-agents` implements a durable review queue and native OpenClaw/Hermes adapters; this is not a stable or soak-verified claim |
-| Depth and evolutionary dynamics | Proposed or implementation-specific | `Optimizer-Philosopher`, `System-Dynamics-Thinker`, mental-model updating, and antifragility require host evidence before architecture-wide maturity claims |
+| Bounded host behavior | OpenClaw isolated gate verified; cross-host and live gates open | The OpenClaw 2026.9.1 isolated gate covered native inspection, Workshop apply, and rollback; Hermes 0.21 model-backed cron and live/Phase 2 tactical host gates remain pending |
+| Living-cycle orchestration | Guarded prerelease | `esra-agents` implements the three-loop architecture (task-time observer, opt-in Phase 1 tactical Joker, and guarded strategic controller with OpenClaw/Hermes adapters); this is not a stable or soak-verified cross-host claim |
+| Depth and evolutionary dynamics | Proposed or implementation-specific | `Optimizer-Philosopher`, `System-Dynamics-Thinker`, mental-model updating, and antifragility are testable hypotheses requiring host evidence before architecture-wide maturity claims |
 
 ### Autonomous Agent Profile
 
@@ -157,13 +171,17 @@ foreground user request must conform to the additive
 [ESRA Autonomous Agent Profile 1.0](ESRA_Autonomous_Agent_Profile.md). The
 profile defines guarded mutation surfaces, revision-bound lifecycle states,
 evaluation evidence, budgets, recursion suppression, and rollback. A scheduler
-or hook alone is not evidence of autonomous self-correction.
+or hook alone is not evidence of autonomous self-correction. Not all hosts
+support an autonomous controller; manual/selective mode remains a valid
+ESRA 1.2 operating mode.
 
-The next release gate is the model-backed isolated Hermes host gate, followed
-by the shared seven-day soak and reconciliation of evidence with implementation
-manifests. An Event Bus or separate Codex implementation should be introduced
-only if runtime evidence shows that existing adapters cannot preserve the
-protocol boundary.
+The next release gates are the model-backed isolated Hermes host gate, live host
+verification of tactical/packaging targets, and the shared seven-day soak with
+reconciled implementation manifests. Explanatory interactive tools are
+published separately on the non-normative ESRA website
+([Playground](https://rrpauls.github.io/esra-website/#playground) and
+[Integration Navigator](https://rrpauls.github.io/esra-website/assessment.html));
+they are illustrative aids, not conformance evidence or authorization.
 
 ---
 

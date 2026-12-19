@@ -42,11 +42,15 @@ workflow passes that directory through `--implementations-root`.
 
 Every required implementation/scenario pair must satisfy all of the following:
 
-- exporter exits successfully;
+- each run exits successfully and creates a UTF-8 output file, even for an empty source;
 - every emitted event validates against `cycle-event@1.0.0`;
 - expected event count, types, and outcomes match;
 - repeated exports are byte-for-byte deterministic;
 - forbidden keys and synthetic private marker values are absent.
+
+Event counts and byte sizes describe the first run. If the second output
+differs, the runner also checks its format, schema and privacy and labels
+diagnostics by run. Identical outputs are inspected once.
 
 The suite covers successful cycles, recommendations that remain `not-run`,
 missing source IDs, private and unknown fields, empty sources, structurally

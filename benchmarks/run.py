@@ -122,12 +122,14 @@ def load_scenarios(
     return scenarios
 
 
-def _read_jsonl(path: Path) -> tuple[list[dict[str, Any]], list[str]]:
+def _read_jsonl(data: bytes) -> tuple[list[dict[str, Any]], list[str]]:
     events: list[dict[str, Any]] = []
     errors: list[str] = []
-    if not path.exists():
-        return events, ["exporter did not create an output file"]
-    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return events, ["exporter output is not valid UTF-8"]
+    for line_number, line in enumerate(text.splitlines(), start=1):
         try:
             value = json.loads(line)
         except json.JSONDecodeError as exc:
@@ -246,19 +248,35 @@ def run_case(
             if process.returncode != 0:
                 detail = process.stderr.strip() or process.stdout.strip() or "no diagnostic"
                 process_errors.append(f"exporter exited {process.returncode}: {detail}")
-        first_bytes = outputs[0].read_bytes() if outputs[0].exists() else b""
-        second_bytes = outputs[1].read_bytes() if outputs[1].exists() else b""
-        deterministic = first_bytes == second_bytes and not process_errors
-        events, parse_errors = _read_jsonl(outputs[0])
+        # A missing file is not an empty export. Inspect the same bytes we compare.
+        first_bytes, second_bytes = (
+            path.read_bytes() if path.is_file() else None for path in outputs
+        )
+        deterministic = first_bytes is not None and first_bytes == second_bytes and not process_errors
 
     schema_errors: list[str] = []
-    for index, event in enumerate(events):
-        for error in cycle_validator.iter_errors(event):
-            schema_errors.append(f"event {index}: {error.message}")
-    privacy_violations = _private_key_paths(events)
-    for marker in scenario["expected"]["forbidden_values"]:
-        if marker.encode() in first_bytes:
-            privacy_violations.append(f"forbidden value exported: {marker}")
+    parse_errors: list[str] = []
+    privacy_violations: list[str] = []
+    events: list[dict[str, Any]] = []
+    for run, data in enumerate((first_bytes, second_bytes), start=1):
+        if data is None:
+            parse_errors.append(f"run {run}: exporter did not create an output file")
+            continue
+        if run == 2 and data == first_bytes:
+            continue  # identical bytes already validated
+        batch, errors = _read_jsonl(data)
+        if run == 1:
+            events = batch
+        parse_errors.extend(f"run {run}: {error}" for error in errors)
+        for index, event in enumerate(batch):
+            for error in cycle_validator.iter_errors(event):
+                schema_errors.append(f"run {run}, event {index}: {error.message}")
+        privacy_violations.extend(
+            f"run {run}: {violation}" for violation in _private_key_paths(batch)
+        )
+        for marker in scenario["expected"]["forbidden_values"]:
+            if marker.encode() in data:
+                privacy_violations.append(f"run {run}: forbidden value exported: {marker}")
 
     expected = scenario["expected"]
     semantic_errors: list[str] = []
@@ -289,7 +307,7 @@ def run_case(
         "status": "pass" if passed else "fail",
         "duration_ms": round(durations[0], 3),
         "event_count": len(events),
-        "output_bytes": len(first_bytes),
+        "output_bytes": len(first_bytes or b""),
         "deterministic": deterministic,
         "schema_errors": schema_errors,
         "privacy_violations": privacy_violations,

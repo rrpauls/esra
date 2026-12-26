@@ -2,6 +2,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from subprocess import CompletedProcess
+from unittest.mock import patch
 
 from benchmarks.run import (
     DEFAULT_IMPLEMENTATIONS,
@@ -10,6 +12,7 @@ from benchmarks.run import (
     load_validators,
     markdown_report,
     run_benchmark,
+    run_case,
 )
 
 
@@ -35,6 +38,38 @@ class BenchmarkTests(unittest.TestCase):
             },
         )
         self.assertTrue(all(scenario["required"] for scenario in scenarios))
+
+    def _empty_case(self, second_output):
+        scenarios = load_scenarios(self.scenarios_dir, self.validators["benchmark-scenario"])
+        scenario = next(s for s in scenarios if s["id"] == "empty-source")
+        outputs = iter((b"", second_output))
+
+        def export(args, **kwargs):
+            data = next(outputs)
+            if data is not None:
+                Path(args[args.index("--output") + 1]).write_bytes(data)
+            return CompletedProcess(args, 0)
+
+        with patch("benchmarks.run.subprocess.run", side_effect=export):
+            return run_case("esra-agents", ROOT, "0.0.0", scenario, self.validators["cycle-event"])
+
+    def test_empty_export_requires_both_files(self):
+        self.assertEqual(self._empty_case(b"")["status"], "pass")
+        result = self._empty_case(None)
+        self.assertEqual(result["status"], "fail")
+        self.assertFalse(result["deterministic"])
+        self.assertIn("run 2: exporter did not create an output file", result["errors"])
+
+    def test_second_run_reports_privacy_and_schema_failures(self):
+        result = self._empty_case(b'{"prompt": "fixture"}')
+        self.assertFalse(result["deterministic"])
+        self.assertIn("run 2: forbidden key at $[0].prompt", result["privacy_violations"])
+        self.assertTrue(result["schema_errors"])
+
+    def test_invalid_utf8_yields_a_failed_case(self):
+        result = self._empty_case(b"\xff")
+        self.assertEqual(result["status"], "fail")
+        self.assertIn("run 2: exporter output is not valid UTF-8", result["errors"])
 
     def test_available_implementations_pass_benchmark(self):
         available = tuple(

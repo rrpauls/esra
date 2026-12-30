@@ -32,6 +32,6 @@ A target outside current access or authorization is **not** silently removed fro
 
 ## Non-recursion and ownership
 
-Promotion checks belong to the *same* ESRA cycle; they must not spawn a review of that review. ESRA defines the improvement and evidence contract, **not** which AI model to assign to a normal engineering task. Model/effort routing stays with the consuming orchestration system (for example, `ai-orchestration/protocol/MODEL_SELECTION.md`).
+Promotion checks belong to the *same* ESRA cycle; they must not spawn a review of that review. ESRA defines the improvement and evidence contract, **not** which AI model to assign to a normal engineering task. Model/effort routing stays with the consuming orchestration system (for example, `ai-server-setup/docs/agent-selection-policy.md`).
 
 This guidance creates no autonomous permission to edit repositories, install skills, change security controls, or spend subscription quotas.

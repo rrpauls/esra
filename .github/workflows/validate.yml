@@ -16,6 +16,7 @@ jobs:
         with:
           repository: rrpauls/esra-agents
           path: implementations/esra-agents
+          ref: 0a2d4e074a9a75ac5b2ce6b1d28a71fba466c797
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"

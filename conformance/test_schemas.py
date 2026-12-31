@@ -54,6 +54,30 @@ class ContractTests(unittest.TestCase):
                     self.validator(schema_name).is_valid(load_json(path))
                 )
 
+    def test_real_schema_date_time_format_check(self):
+        instance = load_json(FIXTURES_DIR / "valid/cycle-event.valid.json")
+        validator = self.validator("cycle-event")
+
+        instance["timestamp"] = "2026-09-12T18:00:00Z"
+        self.assertTrue(validator.is_valid(instance))
+
+        instance["timestamp"] = "not-a-date"
+        self.assertFalse(validator.is_valid(instance))
+
+    def test_real_schema_uri_format_check(self):
+        instance = load_json(
+            FIXTURES_DIR / "valid/conformance-matrix.valid.json"
+        )
+        validator = self.validator("conformance-matrix")
+
+        instance["implementations"][0]["manifest"] = (
+            "https://example.com/esra-conformance.json"
+        )
+        self.assertTrue(validator.is_valid(instance))
+
+        instance["implementations"][0]["manifest"] = "not a uri"
+        self.assertFalse(validator.is_valid(instance))
+
     def test_available_sibling_implementation_manifests(self):
         candidates = [
             ROOT.parent / "esra-agents" / "esra-conformance.json",
